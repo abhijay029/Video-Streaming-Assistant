@@ -9,7 +9,7 @@ def get_text_embeddings(dataframe: pd.DataFrame):
 
     os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 
-    model = Models.get_encoder()
+    model = Models.get_localencoder()
 
     df = dataframe
 

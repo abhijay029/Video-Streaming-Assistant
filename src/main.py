@@ -32,6 +32,8 @@ class RankedVideos:
         duration_name = list(duration.keys())[0]
         duration_score = duration.get(duration_name, 0)
 
+        duration_filter = duration_name if duration_score > 0 else None
+
         print("")
         
         print("Prompt vector: ", vec.shape)
@@ -51,7 +53,8 @@ class RankedVideos:
         result = self.url_fetcher.get_rag_results()
 
         #rank the videos and return the ranked videos.
-        ranked_videos = self.ranker.rank(rag_results = result, weights = meta["weights"], duration = duration_name)
+        
+        ranked_videos = self.ranker.rank(rag_results = result, weights = meta["weights"], duration = duration_filter)
 
         self.ranker.display_results(ranked_videos)
 
@@ -100,7 +103,7 @@ def test_feature_1():
 
 def test_feature_2(url):
 
-    # user_Query = "what is the character name in the wallpaper?"
+    user_Query = "what is the character name in the wallpaper?"
     
     print("Enter Prompt: " )
     prompt = sys.stdin.read()
@@ -108,38 +111,30 @@ def test_feature_2(url):
     print("Enter time like hours:minutes:seconds : ")
     timestamp = sys.stdin.read()
 
-    time_str_ls = timestamp.split(":")
+    time_parts = [x.strip() for x in timestamp.split(":")]
 
-    time_str_ls = map(lambda x: x.strip(), time_str_ls)
-    
-    h, m, s = 0, 0, 0
+    hour, minute, second = 0, 0, 0
 
-    if len(list(time_str_ls)) == 3:
+    if len(time_parts) == 3:
+        hour, minute, second = map(int, time_parts)
+        second += (hour * 3600) + (minute * 60)
 
-        h, m, s = map(int, time_str_ls)
+    elif len(time_parts) == 2:
+        minute, second = map(int, time_parts)
+        second += minute * 60
 
-        s += (h * 3600) + (m * 60)
-    
-    elif len(list(time_str_ls)) == 2:
+    elif len(time_parts) == 1:
+        second = int(time_parts[0])
 
-        m, s = map(int, time_str_ls)
-
-        s += m * 60
-    
-    elif len(list(time_str_ls)) == 1:
-
-        s = map(int, time_str_ls)
-    
     else:
-
-        ValueError("Please enter the time in proper time foramt.")
+        raise ValueError("Please enter the time in proper time format.")
 
 
     # youtube_url = "https://youtu.be/nVyD6THcvDQ"  # Example URL
 
     youtube_url = url
 
-    timestamp = s
+    timestamp = second
 
     vq = VideoQuery()
     answer = vq.get_response(userquery = prompt, youtube_url = youtube_url, timestamp = timestamp)
@@ -149,5 +144,5 @@ def test_feature_2(url):
 if __name__ == "__main__":
 
     url = "https://www.youtube.com/watch?v=29ZQ3TDGgRQ"
-    # test_feature_1()
-    test_feature_2(url)
+    test_feature_1()
+    # test_feature_2(url)

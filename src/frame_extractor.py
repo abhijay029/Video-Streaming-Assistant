@@ -199,12 +199,10 @@ class FrameExtractor:
             
             video_context["frames"] = self.encode_frames_to_base64(frames = frames)
 
-            # transcript_start = max(
-            #     0,
-            #     timestamp - context_seconds
-            # )
-
-            transcript_start = 0
+            transcript_start = max(
+                0,
+                timestamp - context_seconds
+            )
 
             transcript_end = timestamp + 2
 

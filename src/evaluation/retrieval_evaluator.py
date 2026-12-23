@@ -92,12 +92,17 @@ def generate_ground_truth(df, queries, encoder):
     embedding_path = "video_embeddings.npy"
 
     if os.path.exists(embedding_path):
-
-        print("Loading cached embeddings...")
-
         text_vector = np.load(embedding_path)
-
+        expected_dimension = encoder.get_sentence_embedding_dimension()
+        if text_vector.ndim == 2 and text_vector.shape == (len(texts), expected_dimension):
+            print("Loading cached embeddings...")
+        else:
+            print("Cached embeddings do not match the active model; regenerating...")
+            text_vector = None
     else:
+        text_vector = None
+
+    if text_vector is None:
 
         print("Encoding video texts...")
 
@@ -139,7 +144,7 @@ def evaluate():
 
     print("Loading encoder model...")
 
-    encoder = Models.get_encoder()
+    encoder = Models.get_localencoder()
 
     print("Loading retriever...")
 

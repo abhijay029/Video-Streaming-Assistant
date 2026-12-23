@@ -1,4 +1,4 @@
-.nlp_proj_env/
+.venv/
 .vscode/
 Dataset/
 test.py
@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 test/
 *.npy
+notebooks/
+models/

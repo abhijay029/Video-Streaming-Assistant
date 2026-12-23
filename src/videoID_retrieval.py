@@ -33,7 +33,7 @@ class VideoIDRetriever:
                              \nvideo IDs: {len(self.videoIDs)}
                              \nindex: {self.index.ntotal}""")
 
-        self.reranker = Models.get_reranker()
+        self.reranker = Models.get_localreranker()
 
 
     def get_videoIDs(self, prompt: str,  prompt_vec: np.ndarray , k: int = 10):
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     VEC_DATABASE_PATH = "Dataset\\video_index.faiss"
     df = Dataset.get_dataframe()
 
-    model = Models.get_encoder()
+    model = Models.get_localencoder()
     
     prompt = "Machine learning using scikit learn."
     
