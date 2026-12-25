@@ -2,21 +2,19 @@ import faiss
 import numpy as np
 import os
 import pandas as pd
-from helper.models import Models
+from src.helper.models import Models
 from pprint import pprint
-from helper.dataset import Dataset
+from src.helper.dataset import Dataset
+import faiss
 
 class VideoIDRetriever:
     
-    def __init__(self, vecDB_path: str, dataframe: pd.DataFrame):
+    def __init__(self, dataframe: pd.DataFrame, index: faiss.IndexFlatIP):
 
-        if not os.path.exists(vecDB_path):
-            raise FileNotFoundError(f"The following index path does not exist: \n{vecDB_path}")
-
-        self.index = faiss.read_index(vecDB_path)
+        self.index = index
 
         if self.index.ntotal == 0:
-            raise ValueError(f"The following index does not contain any vectors: \n{vecDB_path}")
+            raise ValueError(f"Given index does not contain any vectors")
         
         self.df = dataframe
         

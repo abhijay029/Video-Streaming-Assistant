@@ -1,5 +1,5 @@
 import pandas as pd
-from helper.dataset import Dataset
+from src.helper.dataset import Dataset
 
 class RAGFetcher:
     def __init__(self, dataframe: pd.DataFrame, cross_scores: list = None, videoIDs: list = ["tkQwDzaarlM", "m-xcxqjjOwB", "mgKTtF-GswP", "G25yIun-Isc", "7LB6MSxROy8"]):

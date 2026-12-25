@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import MinMaxScaler
-from helper.dataset import Dataset
+from src.helper.dataset import Dataset
 
 class Trending:
 

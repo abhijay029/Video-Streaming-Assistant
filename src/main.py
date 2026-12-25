@@ -1,32 +1,41 @@
-from prompt_preprocessor import PromptPreprocessor
-from videoID_retrieval import VideoIDRetriever
+from src.prompt_preprocessor import PromptPreprocessor
+from src.videoID_retrieval import VideoIDRetriever
 from pprint import pprint
-from frame_extractor import FrameExtractor
-from video_frame_intrpreter import FrameInterpreter
-from video_query_responder import VideoAssistant
-from rag_to_url import RAGFetcher
-from searching_ranking import VideoRanker
-from helper.dataset import Dataset
+from src.frame_extractor import FrameExtractor
+from src.video_query_responder import VideoAssistant
+from src.rag_to_url import RAGFetcher
+from src.searching_ranking import VideoRanker
+from src.helper.dataset import Dataset
 import sys
 from datetime import datetime
+from src.helper.data_generator import create_dataset
+from src.helper.faiss_index_creation import create_index
+import pandas as pd
 
 class RankedVideos:
     
     def __init__(self):
         
         self.VEC_DB_PATH = "Dataset\\video_index.faiss"
-        self.df = Dataset.get_dataframe()
-
-        print("DEBUG: LINE 18, DATAFRAME LOADED. \n")
         
         self.preprocessor = PromptPreprocessor()
-        self.retriever = VideoIDRetriever(vecDB_path = self.VEC_DB_PATH, dataframe = self.df)
+        
         self.ranker = VideoRanker()
         
         print("DEBUG: LINE 25, RankedVideos CONSTRUCTOR EXECUTED. \n")
 
+    def handle_dataframe(self):
+
+        self.df["tags"] = self.df["tags"].apply(
+                    lambda x: ", ".join(map(str, x)) 
+                    if isinstance(x, list)else str(x) 
+                    if pd.notna(x) else "")
+
+        self.df["published_at"] = pd.to_datetime(self.df["published_at"], errors="coerce")
+
     def get_ranked_videos(self, prompt: str, k = 5):
 
+        #Preprocessing of the user Query
         meta, vec, duration = self.preprocessor.preprocess(prompt)
 
         duration_name = list(duration.keys())[0]
@@ -34,10 +43,20 @@ class RankedVideos:
 
         duration_filter = duration_name if duration_score > 0 else None
 
+        #Creation of the yt_videos.csv and video_index.faiss
+
+        self.df = create_dataset(prompt = meta["raw_prompt"])
+        self.index, _ = create_index()
+
+        #Handle Dataset Column types requirements
+        self.handle_dataframe()
+        
+        #Retrieve the relevant video IDS from the Vector DB based on user's prompt 
         print("")
         
         print("Prompt vector: ", vec.shape)
 
+        self.retriever = VideoIDRetriever(dataframe = self.df, index = self.index)
         results = self.retriever.get_videoIDs(meta["raw_prompt"], vec, k)
 
         print("")
@@ -48,7 +67,7 @@ class RankedVideos:
         
         videoIDs = list(results.keys())
         
-        #get the url
+        #get the url of the videoIDs retrieved
         self.url_fetcher = RAGFetcher(dataframe = self.df, cross_scores = cross_scores, videoIDs = videoIDs)
         result = self.url_fetcher.get_rag_results()
 
@@ -66,8 +85,6 @@ class VideoQuery:
         
         self.extractor = FrameExtractor()
 
-        self.interpretor = FrameInterpreter()
-
         self.responder = VideoAssistant()
     
     def get_response(self, userquery, youtube_url, timestamp, context_seconds = 3, fps_sample = 2):
@@ -82,9 +99,8 @@ class VideoQuery:
         frames = context['frames']
         transcript = context['transcript']
 
-        interpretaion = self.interpretor.interpret_frames(frames = frames, transcript = transcript)
 
-        answer = self.responder.answer_question(question = userquery, context = interpretaion)
+        answer = self.responder.answer_question(frames = frames, transcript = transcript, question = userquery)
 
         return answer
 
@@ -94,7 +110,7 @@ def test_feature_1():
     print("Enter Prompt: " )
     # prompt = sys.stdin.read()
 
-    prompt = "Recent Popular short form videos."
+    prompt = "I want to learn FastAPI Backend development."
     
     video_fetcher = RankedVideos()
 

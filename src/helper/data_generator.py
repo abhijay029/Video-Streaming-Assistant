@@ -7,6 +7,12 @@ import os
 import emoji
 import re
 import numpy as np
+from langchain.chat_models import init_chat_model
+from langchain_core.messages import HumanMessage
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.prompts import PromptTemplate
+from pydantic import BaseModel, Field
+from src.helper import prompts
 
 load_dotenv(".env")
 
@@ -17,6 +23,37 @@ youtube = build(
     "v3",
     developerKey=API_KEY
 )
+
+class SearchQueries(BaseModel):
+    queries: list[str] = Field(description = 
+            "A list of 5 to 8 diverse, concise, and relevant YouTube search queries "
+            "generated from the user's original request. Each query should target a "
+            "different aspect, subtopic, or practical application of the requested "
+            "subject. Preserve important technical terminology and the user's intent. "
+            "For broad learning requests, cover concepts progressively from fundamentals "
+            "to advanced topics. For project-based requests, include relevant technologies, "
+            "implementation steps, tools, and practical tutorials. Avoid duplicate, "
+            "overlapping, unrelated, or overly generic queries. Each query must be "
+            "self-contained and suitable for searching YouTube independently.",
+            min_length = 1, max_length = 3)
+
+def query_generator(user_query: str):
+    
+    model = init_chat_model(model = "openai:gpt-6-luna", api_key = os.getenv("OPENAI_API_KEY"))
+    
+    parser = JsonOutputParser(pydantic_object = SearchQueries)
+
+    prompt = PromptTemplate(
+        template = prompts.search_query_generation_prompt,
+        input_variables = ["user_query"],
+        partial_variables = {"format_instructions": parser.get_format_instructions()}
+    )
+
+    chain = prompt|model|parser
+    
+    queries = chain.invoke(input = user_query)
+
+    return queries["queries"]
 
 def preprocess_text(text):
 
@@ -45,7 +82,7 @@ def preprocess_text(text):
 
 
 # Search videos by keyword
-def search_videos(query, max_results=200):
+def search_videos(query, max_results):
 
     video_ids = []
     next_page_token = None
@@ -56,7 +93,7 @@ def search_videos(query, max_results=200):
             part="id",
             q=query,
             type="video",
-            maxResults=50,
+            maxResults=max_results,
             pageToken=next_page_token
         )
 
@@ -168,28 +205,19 @@ def get_video_details(video_ids):
 
     return pd.DataFrame(data)
 
+def create_dataset(prompt: str, videos_per_query: int = 10):
+    queries = query_generator(user_query = prompt)
+    all_vids = list()
+    for i, query in enumerate(queries):
+        print(f"{i + 1} : {query}")
+        all_vids.extend(search_videos(query = query, max_results = videos_per_query))
+    df = get_video_details(all_vids)
+    df.to_csv("Dataset\\yt_videos.csv")
+    print(f"Dataset Genereated for user prompt: {prompt}")
+    return df
 
-# Example queries
-queries = [
-    "machine learning",
-    "python tutorial",
-    "travel vlog"
-]
+if __name__ == "__main__":
 
-all_ids = list()
-
-for q in queries:
-    all_ids.extend(
-        search_videos(q, max_results=200)
-    )
-
-all_ids = list(set(all_ids))
-
-df = get_video_details(all_ids)
-
-df.to_csv(
-    "real_youtube_dataset.csv",
-    index=False
-)
-
-print("Dataset created successfully!")
+    prompt = "I want to learn FastAPI Backend development."
+    print(query_generator(user_query = prompt))
+    create_dataset(prompt = prompt)

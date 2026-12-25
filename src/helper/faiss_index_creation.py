@@ -2,8 +2,8 @@ import faiss
 import numpy as np
 import pandas as pd
 import os
-from models import Models
-from dataset import Dataset
+from src.helper.models import Models
+from src.helper.dataset import Dataset
 
 def get_text_embeddings(dataframe: pd.DataFrame):
 
@@ -28,9 +28,11 @@ def get_text_embeddings(dataframe: pd.DataFrame):
     return embeddings, videoIDs
 
 
-def create_save_index(name: str, dataframe: pd.DataFrame):
+def create_index(name: str = "video_index.faiss"):
 
-    embeddings, videoIDs = get_text_embeddings(dataframe = dataframe)
+    df = Dataset.get_dataframe()
+
+    embeddings, videoIDs = get_text_embeddings(dataframe = df)
 
     dimension = embeddings.shape[1]
 
@@ -46,15 +48,9 @@ def create_save_index(name: str, dataframe: pd.DataFrame):
     if not name.endswith(".faiss"):
         name = name.strip() + ".faiss"
 
-    faiss.write_index(index, name)
+    # faiss.write_index(index, name)
 
     print(f"Index created with name: {name}")
     print(f"Total vectors stored: {index.ntotal}")
 
     return index, videoIDs
-
-if __name__ == '__main__':
-
-    df = Dataset.get_dataframe()
-    
-    create_save_index(name = "video_index", dataframe = df)

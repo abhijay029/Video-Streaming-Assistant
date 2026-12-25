@@ -6,7 +6,7 @@ class Dataset:
     @staticmethod
     def get_dataframe():
 
-        path = "Dataset\\real_youtube_dataset.csv"
+        path = "Dataset\\yt_videos.csv"
 
         if not os.path.exists(path):
 
