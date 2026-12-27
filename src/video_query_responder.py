@@ -6,10 +6,7 @@ import numpy as np
 class VideoAssistant:
     def __init__(self):
         load_dotenv(".env")
-        self.llm = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
-        temperature=0.3
-        )
+        self.llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
 
     def answer_question(self, frames, transcript, question):
 

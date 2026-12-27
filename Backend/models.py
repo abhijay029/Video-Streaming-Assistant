@@ -38,7 +38,7 @@ class VideoQueryRequest(BaseModel):
     url: HttpUrlStr
     query: str
     context_seconds: int = 3
-    fps_sample: int = 2
+    fps_sample: int = 1
 
 class VideoQueryResponse(BaseModel):
     answer: str
