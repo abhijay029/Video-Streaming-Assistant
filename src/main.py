@@ -95,11 +95,15 @@ class VideoQuery:
             context_seconds = context_seconds,
             fps_sample = fps_sample
             )
-        
+
+        if context is None:
+            raise RuntimeError(
+                "Failed to build video context. "
+            )
+
         frames = context['frames']
         transcript = context['transcript']
-
-
+        
         answer = self.responder.answer_question(frames = frames, transcript = transcript, question = userquery)
 
         return answer
@@ -147,7 +151,7 @@ def test_feature_2(url):
 
 
     # youtube_url = "https://youtu.be/nVyD6THcvDQ"  # Example URL
-
+    
     youtube_url = url
 
     timestamp = second
@@ -155,10 +159,12 @@ def test_feature_2(url):
     vq = VideoQuery()
     answer = vq.get_response(userquery = prompt, youtube_url = youtube_url, timestamp = timestamp)
 
+    print(type(answer))
     pprint(answer)
+
 
 if __name__ == "__main__":
 
     url = "https://www.youtube.com/watch?v=29ZQ3TDGgRQ"
-    test_feature_1()
-    # test_feature_2(url)
+    # test_feature_1()
+    test_feature_2(url)

@@ -166,15 +166,12 @@ class FrameExtractor:
             print("Downloading low-res video")
 
             ydl_opts = {
-
                 'format': 'worstvideo[ext=mp4]+bestaudio[ext=m4a]/worst[ext=mp4]',
-
                 'outtmpl': video_path,
-
                 'quiet': True,
-
                 'noplaylist': True,
-
+                "remote_components": ["ejs:github"],
+                "js_runtimes": {"deno": {}},
             }
 
             try:
