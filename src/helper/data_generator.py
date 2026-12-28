@@ -212,7 +212,6 @@ def create_dataset(prompt: str, videos_per_query: int = 20):
         print(f"{i + 1} : {query}")
         all_vids.extend(search_videos(query = query, max_results = videos_per_query))
     df = get_video_details(all_vids)
-    df.to_csv("Dataset\\yt_videos.csv")
     print(f"Dataset Genereated for user prompt: {prompt}")
     return df
 

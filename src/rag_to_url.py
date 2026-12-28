@@ -1,5 +1,4 @@
 import pandas as pd
-from src.helper.dataset import Dataset
 
 class RAGFetcher:
     def __init__(self, dataframe: pd.DataFrame, cross_scores: list = None, videoIDs: list = ["tkQwDzaarlM", "m-xcxqjjOwB", "mgKTtF-GswP", "G25yIun-Isc", "7LB6MSxROy8"]):
@@ -66,14 +65,13 @@ class RAGFetcher:
 
 if __name__ == "__main__":
 
-    df = Dataset.get_dataframe()
+    # df = Dataset.get_dataframe()
 
-    fetcher = RAGFetcher(dataframe = df)
-    results = fetcher.get_rag_results()
+    # fetcher = RAGFetcher(dataframe = df)
+    # results = fetcher.get_rag_results()
 
-    print("\nFirst 3 videos with URLs:")
-    for i, video in enumerate(results['metadatas'][0][:3]):
-        print(f"{i+1}. {video['title']}")
-        print(f"   URL: {video['url']}\n")
-
-
+    # print("\nFirst 3 videos with URLs:")
+    # for i, video in enumerate(results['metadatas'][0][:3]):
+    #     print(f"{i+1}. {video['title']}")
+    #     print(f"   URL: {video['url']}\n")
+    pass

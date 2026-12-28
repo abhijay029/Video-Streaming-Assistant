@@ -5,8 +5,8 @@ from Backend import models
 from src import main
 
 #Initialization of features
-retriever = main.RankedVideos()
-query_responder = main.VideoQuery()
+retriever = None
+query_responder = None
 
 app = FastAPI()
 
@@ -31,11 +31,22 @@ def health():
 
 @app.post("/retrieve/", response_model = models.RetrieveResponse)
 def retrieve(request: models.RetrieveRequest):
+
+    global retriever
+
+    if retriever is None:
+        retriever = main.RankedVideos()
+        
     ranked_videos = retriever.get_ranked_videos(prompt = request.prompt, k = request.k)
     return {"ranked_videos": ranked_videos}
 
 @app.post("/videoquery/", response_model = models.VideoQueryResponse)
 def videoquery(request: models.VideoQueryRequest):
+
+    global query_responder
+    
+    if query_responder is None:
+        query_responder = main.VideoQuery()
 
     llm_response = query_responder.get_response(
         userquery = request.query,

@@ -5,7 +5,6 @@ from src.frame_extractor import FrameExtractor
 from src.video_query_responder import VideoAssistant
 from src.rag_to_url import RAGFetcher
 from src.searching_ranking import VideoRanker
-from src.helper.dataset import Dataset
 import sys
 from datetime import datetime
 from src.helper.data_generator import create_dataset
@@ -15,8 +14,6 @@ import pandas as pd
 class RankedVideos:
     
     def __init__(self):
-        
-        self.VEC_DB_PATH = "Dataset\\video_index.faiss"
         
         self.preprocessor = PromptPreprocessor()
         
@@ -43,14 +40,15 @@ class RankedVideos:
 
         duration_filter = duration_name if duration_score > 0 else None
 
-        #Creation of the yt_videos.csv and video_index.faiss
-
+        #Creation of the yt_videos.csv video_index.faiss
         self.df = create_dataset(prompt = meta["raw_prompt"])
-        self.index, _ = create_index()
 
         #Handle Dataset Column types requirements
         self.handle_dataframe()
-        
+
+        # Creating video vector database
+        self.index, _ = create_index(df = self.df)
+
         #Retrieve the relevant video IDS from the Vector DB based on user's prompt 
         print("")
         
@@ -86,7 +84,9 @@ class VideoQuery:
         self.extractor = FrameExtractor()
 
         self.responder = VideoAssistant()
-    
+
+        print("DEBUG: LINE 87, VideoQuery CONSTRUCTOR EXECUTED. \n")
+        
     def get_response(self, userquery, youtube_url, timestamp, context_seconds = 3, fps_sample = 2):
 
         context = self.extractor.build_video_context(
