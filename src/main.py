@@ -57,7 +57,7 @@ class RankedVideos:
         print("Prompt vector: ", vec.shape)
 
         self.retriever = VideoIDRetriever(dataframe = self.df, index = self.index)
-        results = self.retriever.get_videoIDs(meta["raw_prompt"], vec, k)
+        results = self.retriever.get_videoIDs(meta["raw_prompt"], vec, max((k * 3), 50))
 
         print("")
 
@@ -77,7 +77,7 @@ class RankedVideos:
 
         self.ranker.display_results(ranked_videos)
 
-        return ranked_videos
+        return ranked_videos[:k]
 
 class VideoQuery:
     

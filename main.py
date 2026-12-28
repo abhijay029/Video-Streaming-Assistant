@@ -31,7 +31,7 @@ def health():
 
 @app.post("/retrieve/", response_model = models.RetrieveResponse)
 def retrieve(request: models.RetrieveRequest):
-    ranked_videos = retriever.get_ranked_videos(prompt = request.prompt)
+    ranked_videos = retriever.get_ranked_videos(prompt = request.prompt, k = request.k)
     return {"ranked_videos": ranked_videos}
 
 @app.post("/videoquery/", response_model = models.VideoQueryResponse)

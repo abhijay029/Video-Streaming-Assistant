@@ -6,6 +6,7 @@ from typing import Annotated
 
 class RetrieveRequest(BaseModel):
     prompt: str
+    k: int = 10
 
 class VideoDetails(BaseModel):
     video_id: str

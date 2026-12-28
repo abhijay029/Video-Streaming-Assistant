@@ -103,6 +103,21 @@ class VideoRanker:
             })
 
         scored_videos.sort(key=lambda x: x['score'], reverse=True)
+
+        # The raw ranking score is a weighted model score, not a percentage.
+        # Normalize it within this result set before exposing it to the UI as
+        # a match score. This keeps the ranking order while guaranteeing a
+        # meaningful 0.0-1.0 value for percentage display.
+        if scored_videos:
+            raw_scores = np.array([video['score'] for video in scored_videos], dtype=float)
+            score_min = raw_scores.min()
+            score_range = raw_scores.max() - score_min
+            if score_range > 0:
+                for video in scored_videos:
+                    video['score'] = float((video['score'] - score_min) / score_range)
+            else:
+                for video in scored_videos:
+                    video['score'] = 1.0
         
 
         print(f"🎯 After filters: {len(scored_videos)} videos")

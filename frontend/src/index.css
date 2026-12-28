@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root { font-family:'DM Sans',sans-serif; color:#e9edf4; background:#0b0e13; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+* { box-sizing:border-box; } body { margin:0; min-width:320px; } button,input,select { font:inherit; } button { cursor:pointer; }
+.result-count { display:flex; align-items:center; gap:7px; color:#7d8794; font:10px 'DM Mono'; white-space:nowrap; }
+.result-count input { width:54px; border:1px solid #303945; border-radius:6px; background:#171d26; color:#dce3e8; padding:8px 7px; outline:none; }
+.result-count input:focus { border-color:#829d4d; }

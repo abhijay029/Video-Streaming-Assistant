@@ -35,7 +35,7 @@ class SearchQueries(BaseModel):
             "implementation steps, tools, and practical tutorials. Avoid duplicate, "
             "overlapping, unrelated, or overly generic queries. Each query must be "
             "self-contained and suitable for searching YouTube independently.",
-            min_length = 1, max_length = 3)
+            min_length = 5, max_length = 8)
 
 def query_generator(user_query: str):
     
@@ -205,7 +205,7 @@ def get_video_details(video_ids):
 
     return pd.DataFrame(data)
 
-def create_dataset(prompt: str, videos_per_query: int = 10):
+def create_dataset(prompt: str, videos_per_query: int = 20):
     queries = query_generator(user_query = prompt)
     all_vids = list()
     for i, query in enumerate(queries):
