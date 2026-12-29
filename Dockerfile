@@ -20,9 +20,18 @@ WORKDIR $HOME/app
 # Copy dependency file
 COPY --chown=user:user requirements.txt .
 
-# Install Python dependencies
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+# Install pip
+RUN pip install --no-cache-dir --upgrade pip
+
+# Install CPU-only PyTorch
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+
+# Install remaining Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Verify CPU-only PyTorch installation
+RUN python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA:', torch.version.cuda); assert torch.version.cuda is None"
 
 # Copy application source, including locally downloaded models
 COPY --chown=user:user . .
