@@ -1,18 +1,33 @@
-opencv-python
+# Computer vision and numerical processing
+opencv-python-headless
 numpy
 pandas
 scikit-learn
+
+# Vector database and embedding models
 faiss-cpu
 sentence-transformers
+
+# LangChain and LLM integrations
 langchain
 langchain-core
+langchain-openai
 langchain-google-genai
 langgraph
+
+# API and configuration
+fastapi
+uvicorn[standard]
+pydantic
 python-dotenv
+
+# Video and audio processing
 yt-dlp
 whisper-timestamped
 youtube-transcript-api
-isodate
+
+# Google and utility libraries
 google-api-python-client
+isodate
 tqdm
 emoji

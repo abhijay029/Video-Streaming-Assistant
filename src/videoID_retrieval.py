@@ -4,7 +4,6 @@ import os
 import pandas as pd
 from src.helper.models import Models
 from pprint import pprint
-from src.helper.dataset import Dataset
 import faiss
 
 class VideoIDRetriever:
@@ -67,44 +66,44 @@ class VideoIDRetriever:
 
 if __name__ == "__main__":
     
-    os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
+    # os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 
-    VEC_DATABASE_PATH = "Dataset\\video_index.faiss"
-    df = Dataset.get_dataframe()
+    # VEC_DATABASE_PATH = "Dataset\\video_index.faiss"
+    # df = Dataset.get_dataframe()
 
-    model = Models.get_localencoder()
+    # model = Models.get_localencoder()
     
-    prompt = "Machine learning using scikit learn."
+    # prompt = "Machine learning using scikit learn."
     
-    prompt_vec = model.encode(prompt)
+    # prompt_vec = model.encode(prompt)
 
-    ret = VideoIDRetriever(vecDB_path = VEC_DATABASE_PATH, dataframe = df)
+    # ret = VideoIDRetriever(vecDB_path = VEC_DATABASE_PATH, dataframe = df)
     
-    results = ret.get_videoIDs(prompt, prompt_vec = prompt_vec, k = 3)
+    # results = ret.get_videoIDs(prompt, prompt_vec = prompt_vec, k = 3)
 
-    count = 1
+    # count = 1
 
-    for id, score in results.items():
+    # for id, score in results.items():
     
-        print("\nVideo " + str(count))
-        print("Video ID: "+ id)
-        print("Cross Score: " + str(score["cross"]))
-        print("FAISS Score: " + str(score["faiss"]))
+    #     print("\nVideo " + str(count))
+    #     print("Video ID: "+ id)
+    #     print("Cross Score: " + str(score["cross"]))
+    #     print("FAISS Score: " + str(score["faiss"]))
         
-        row = df[df["video_id"] == id].iloc[0]
+    #     row = df[df["video_id"] == id].iloc[0]
 
-        title = row['title']
-        description = row['description']
-        tags = row['tags']
+    #     title = row['title']
+    #     description = row['description']
+    #     tags = row['tags']
 
-        print("\nTitle:")
-        print(title)
+    #     print("\nTitle:")
+    #     print(title)
 
-        print("\nDescripiton:")
-        print(description)
+    #     print("\nDescripiton:")
+    #     print(description)
 
-        print("\nTags:")
-        print(tags)
+    #     print("\nTags:")
+    #     print(tags)
 
-        count += 1
-     
+    #     count += 1
+    pass

@@ -3,7 +3,6 @@ import numpy as np
 import pandas as pd
 import os
 from src.helper.models import Models
-from src.helper.dataset import Dataset
 
 def get_text_embeddings(dataframe: pd.DataFrame):
 
@@ -28,9 +27,7 @@ def get_text_embeddings(dataframe: pd.DataFrame):
     return embeddings, videoIDs
 
 
-def create_index(name: str = "video_index.faiss"):
-
-    df = Dataset.get_dataframe()
+def create_index(df, name: str = "video_index.faiss"):
 
     embeddings, videoIDs = get_text_embeddings(dataframe = df)
 

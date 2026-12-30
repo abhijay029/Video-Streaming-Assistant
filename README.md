@@ -1,3 +1,12 @@
+---
+title: Video Streaming Assistant API
+emoji: 🎥
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 # Video Streaming Assistant
 
 Video Streaming Assistant is a full-stack YouTube discovery and video Q&A application. It turns a natural-language learning request into ranked YouTube recommendations, then lets you select a video and ask questions using nearby video frames and its transcript.
@@ -137,7 +146,7 @@ The API will be available at `http://localhost:8000`. Interactive API documentat
 Open a second terminal and install the frontend dependencies:
 
 ```bash
-cd Video-Streaming-Assistant/frontend
+cd frontend
 npm install
 npm run dev
 ```
