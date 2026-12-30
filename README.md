@@ -1,12 +1,3 @@
----
-title: Video Streaming Assistant API
-emoji: 🎥
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
----
-
 # Video Streaming Assistant
 
 Video Streaming Assistant is a full-stack YouTube discovery and video Q&A application. It turns a natural-language learning request into ranked YouTube recommendations, then lets you select a video and ask questions using nearby video frames and its transcript.
